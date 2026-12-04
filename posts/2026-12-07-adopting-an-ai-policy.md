@@ -32,7 +32,7 @@ The full policy can be found [here](https://doc.stride3d.net/en/contributors/con
 
 At the end of the day, AI is a tool, just like a hammer. It can be used to destroy things or make them better depending on how it's used.
 
-This tool was one of the reasons behind why version 4.4 came out when it did with the features that it had. AI allowed us to quickly finish chore-tasks that nobody wanted to do and let us focus on new features and improvements.
+This tool was one of the reasons behind why version 4.4 came out when it did with the features that it had. AI allowed us to quickly finish chore-tasks that nobody wanted to do and dedicate more time to new features and improvements.
 
 **Does this mean we want to turn the engine into slop? Absolutely not!** Any code created with AI-assistance undergoes the same scrutiny as hand-written scripts. [Programming may be hard](https://arstechnica.com/gaming/2026/10/programming-is-hard-epic-games-leans-on-vibe-coding-for-its-new-launcher-app/), but that doesn't give us an excuse to ship bad products. Stride is commonly praised for its well-designed architecture and we want to keep it that way!
 
