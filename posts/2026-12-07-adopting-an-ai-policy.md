@@ -74,7 +74,7 @@ If you are using AI for your work, you will now have to be wary of how its utili
 
 As stated before, we allow AI-assistance in code-contributions with a few exceptions. We also utilize the technology to do maintenance on repositories related to Stride (e.g. fixing a bug in the build script of the documentation).
 
-AI is often used for doing research on complex topics for the manual (e.g. how something works in SDSL) and for the internal architecture documentation, because nobody would keep it up-to-date without AI (as time has shown).
+AI is often used for doing research on complex topics for the manual (e.g. how something works in SDSL) and for the internal architecture documentation, because nobody would keep it up-to-date without AI (as time has shown). We also may use AI to create placeholder documentation, if non-AI docs aren't ready before a release.
 
 You can also see AI being used in our tooling (e.g. PR review bot or certain non-deterministic tests) and changelogs on GitHub. **All user-facing instances of AI content are disclosed, to ensure transparency.**
 
