@@ -4,6 +4,8 @@
 import * as sass from 'sass';
 import syntaxHighlight from '@11ty/eleventy-plugin-syntaxhighlight'
 import path from 'node:path'
+import fs from 'node:fs'
+import { createHash } from 'node:crypto'
 import markdownIt from 'markdown-it'
 import markdownItAnchor from 'markdown-it-anchor'
 import markdownItToc from 'markdown-it-table-of-contents'
@@ -26,13 +28,15 @@ export default function (eleventyConfig) {
     eleventyConfig.addPassthroughCopy("CNAME"); // For GitHub Pages
     eleventyConfig.addPassthroughCopy("blog/web.config");
     eleventyConfig.addPassthroughCopy("web.config");
-    eleventyConfig.addPassthroughCopy({
+    // Files copied from node_modules, from their path there to their path in the site
+    const nodeModulesFiles = {
         "node_modules/lunr/lunr.min.js": "scripts/lunr.min.js",
         "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js": "scripts/bootstrap.bundle.min.js",
         "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js.map": "scripts/bootstrap.bundle.min.js.map",
         "node_modules/@fortawesome/fontawesome-free/css/all.min.css": "css/all.min.css",
         "node_modules/@fortawesome/fontawesome-free/webfonts": "webfonts/",
-    });
+    };
+    eleventyConfig.addPassthroughCopy(nodeModulesFiles);
 
     // Reload the page on each change: patching it in place copies the <html> attributes of the new HTML,
     // which removes the data-bs-theme that scripts/theme-selector.js sets, so the page turned light
@@ -45,6 +49,21 @@ export default function (eleventyConfig) {
         strictFilters: false
     });
 
+    // Compiled once per build: the scss extension writes this CSS, and the hashed filter hashes the same CSS
+    const compiledScss = new Map();
+    const compileScss = (inputPath) => {
+        const key = path.resolve(inputPath);
+        if (!compiledScss.has(key)) {
+            compiledScss.set(key, sass.compileString(fs.readFileSync(inputPath, "utf8"), {
+                loadPaths: [
+                    path.dirname(inputPath),
+                    eleventyConfig.directories.includes
+                ], style: "compressed"
+            }).css);
+        }
+        return compiledScss.get(key);
+    };
+
     eleventyConfig.addTemplateFormats("scss");
 
     eleventyConfig.addExtension("scss", {
@@ -53,19 +72,43 @@ export default function (eleventyConfig) {
             cache: false,
         },
         compile: async function (inputContent, inputPath) {
-            let parsed = path.parse(inputPath);
-
-            let result = sass.compileString(inputContent, {
-                loadPaths: [
-                    parsed.dir || ".",
-                    this.config.dir.includes
-                ], style: "compressed"
-            });
+            const css = compileScss(inputPath);
 
             return async (data) => {
-                return result.css;
+                return css;
             };
         }
+    });
+
+    // The content of a file of the site, from its source: a copied file, or the CSS that a .scss file compiles to
+    const assetContent = (url) => {
+        const sitePath = url.replace(/^\//, "");
+        const nodeModulesPath = Object.keys(nodeModulesFiles).find(source => nodeModulesFiles[source] === sitePath);
+        if (nodeModulesPath) {
+            return fs.readFileSync(nodeModulesPath);
+        }
+        const inputPath = path.join(eleventyConfig.directories.input, sitePath);
+        const scssPath = inputPath.replace(/\.css$/, ".scss");
+        if (scssPath !== inputPath && fs.existsSync(scssPath)) {
+            return compileScss(scssPath);
+        }
+        return fs.readFileSync(inputPath);
+    };
+
+    // Adds a hash of the file's content to an asset URL: web.config lets browsers keep CSS and JS for a year,
+    // so a changed file needs a new URL
+    const hashedUrls = new Map();
+    eleventyConfig.addFilter("hashed", function (url) {
+        if (!hashedUrls.has(url)) {
+            const hash = createHash("sha256").update(assetContent(url)).digest("hex").slice(0, 10);
+            hashedUrls.set(url, `${url}?v=${hash}`);
+        }
+        return hashedUrls.get(url);
+    });
+
+    eleventyConfig.on("eleventy.before", () => {
+        compiledScss.clear();
+        hashedUrls.clear();
     });
 
     eleventyConfig.setFrontMatterParsingOptions({

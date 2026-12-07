@@ -8,6 +8,6 @@
     {{ content }}
     {%- include footer.html btn-class:"link-danger" social-class:"link-danger" -%}
     {%- comment -%}{% include footer.html btn-class:"link-light" social-class:"link-light" %}{%- endcomment -%}
-    <script src="{{ site.baseurl}}/scripts/bootstrap.bundle.min.js?site-version={{site.version}}"></script>
+    <script src="{{ site.baseurl}}{{ "/scripts/bootstrap.bundle.min.js" | hashed }}"></script>
 </body>
 </html>
