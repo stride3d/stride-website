@@ -8,7 +8,7 @@
     <link rel="icon" type="image/png" href="{{ site.baseurl }}/favicon.png">
     <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
     <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="/feed.xml">
-    <link rel="stylesheet" href="{{ site.baseurl }}/css/styles.css?site-version={{site.version}}">
+    <link rel="stylesheet" href="{{ site.baseurl }}{{ "/css/styles.css" | hashed }}">
     <link rel="preload" as="font" href="/webfonts/fa-solid-900.woff2" crossorigin="anonymous">
     <link rel="preload" as="font" href="/webfonts/fa-brands-400.woff2" crossorigin="anonymous">
     <meta property="og:type" content="website">
@@ -40,6 +40,6 @@
     <meta name="twitter:image" content="{{ site.url }}/images/og/stride-game-engine-default-og.jpg">
     {%- endif -%}
     {%- if site.dark-mode -%}
-    <script src="{{ site.baseurl}}/scripts/theme-selector.js?site-version={{site.version}}"></script>
+    <script src="{{ site.baseurl}}{{ "/scripts/theme-selector.js" | hashed }}"></script>
     {%- endif -%}
 </head>
