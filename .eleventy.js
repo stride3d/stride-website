@@ -34,6 +34,12 @@ export default function (eleventyConfig) {
         "node_modules/@fortawesome/fontawesome-free/webfonts": "webfonts/",
     });
 
+    // Reload the page on each change: patching it in place copies the <html> attributes of the new HTML,
+    // which removes the data-bs-theme that scripts/theme-selector.js sets, so the page turned light
+    eleventyConfig.setServerOptions({
+        domDiff: false
+    });
+
     eleventyConfig.setLiquidOptions({
         dynamicPartials: false,
         strictFilters: false

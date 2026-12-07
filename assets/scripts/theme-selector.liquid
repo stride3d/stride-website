@@ -10,23 +10,25 @@ permalink: /scripts/theme-selector.js
 (() => {
   'use strict'
 
-  const storedTheme = localStorage.getItem('theme')
-  const isSystemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  // Read each time, not once at load: the user picks a theme and the system changes its own while the page is open
+  const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)')
+  const getStoredTheme = () => localStorage.getItem('theme')
 
   const resolveTheme = (theme) => {
       if (theme === 'auto') {
-        return isSystemDark ? 'dark' : 'light';
+        return systemDarkQuery.matches ? 'dark' : 'light';
       } else {
         return theme;
       }
   }
 
   const getPreferredTheme = () => {
+    const storedTheme = getStoredTheme()
     if (storedTheme) {
       return storedTheme
     }
 
-    return isSystemDark ? 'dark' : 'light'
+    return systemDarkQuery.matches ? 'dark' : 'light'
   }
 
   const setTheme = function (theme) {
@@ -47,9 +49,11 @@ permalink: /scripts/theme-selector.js
     logo.src = `/images/svg/stride-logo-${resolvedTheme}.svg`;
   }
 
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-    if (storedTheme !== 'light' || storedTheme !== 'dark') {
+  systemDarkQuery.addEventListener('change', () => {
+    const storedTheme = getStoredTheme()
+    if (storedTheme !== 'light' && storedTheme !== 'dark') {
       setTheme(getPreferredTheme())
+      showActiveTheme(getPreferredTheme())
     }
   })
 
