@@ -15,30 +15,11 @@ banner:
         <div class="row">
             <div class="col-lg-7 col-md-6 rt-left">
                 <h2 class="h1 mb-3">Your Next Game Engine</h2>
-                <p class="lead">Stride is a powerful, open-source 2D and 3D cross-platform game engine. It's free to use, modify, and distribute under the permissive <strong>MIT</strong> license. </p>
-                <h2>Your Freedom with Stride</h2>
-                <ul class="lead">
-                    <li>Use Stride for any purpose</li>
-                    <li>Distribute Stride however you like</li>
-                    <li>Dive into Stride's workings and modify it to suit your needs</li>
-                    <li>Share or distribute your modified versions of Stride</li>
-                </ul>
-                <div class="mb-2">
-                    <div>
-                        <a href="{{ site.links.stride-download-url }}" target="_self" class="btn btn-lg btn-stride me-2 mt-3">
-                            <i class="fa-solid fa-download"></i> Installer Download
-                        </a>
-                        <a href="{{ site.links.github-stride-url }}" class="btn btn-lg btn-outline-stride mt-3" target="_blank" rel="noopener">
-                            <i class="fa-brands fa-github text-decoration-none"></i> Source Code
-                        </a>
-                    </div>
-                    <p class="small mt-1 mb-0" id="stride-version"></p>
-                    <div class="text-secondary mt-2 small">Note: The installer download is approximately {{ site.installer-size }}. This file will be downloaded directly from our GitHub main repository.</div>
-                </div>
-                <h2>Having doubts on how to install it?</h2>
-                <p class="lead">Check the <a href="{{ site.links.docs-installation-url }}" target="_blank" rel="noopener">installation guide</a>!</p>
-                <h2>Get Started with Stride</h2>
-                <p class="lead">Before you download, make sure to check the <a href="{{ site.links.docs-requirements-url }}" target="_blank" rel="noopener">system requirements</a> for Stride. Ready to dive in? View the most recent changes in our <a href="{{ site.links.docs-release-notes-url }}" target="_blank" rel="noopener">release notes</a>.</p>
+                <p class="lead">Stride is a powerful, open-source 2D and 3D cross-platform game engine. It's free to use, modify, and distribute under the permissive <a href="{{ site.links.github-stride-url }}/blob/master/LICENSE.md" target="_blank" rel="noopener"><strong>MIT</strong> license</a>. </p>
+                <p class="small mb-0" id="stride-version"></p>
+                {% include install-launcher.html %}
+                {% include install-cli.html %}
+                <p class="small text-secondary mt-2 mb-0">See the <a href="{{ site.links.docs-requirements-url }}" target="_blank" rel="noopener">system requirements</a> and the <a href="{{ site.links.docs-release-notes-url }}" target="_blank" rel="noopener">release notes</a>. Need help? See the <a href="{{ site.links.docs-installation-url }}" target="_blank" rel="noopener">installation guide</a>. Want to build Stride yourself? Get the <a href="{{ site.links.github-stride-url }}" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> source code</a>.</p>
             </div>
             <div class="col-lg-5 col-md-6 rt-center feature-block">
                 <a href="/images/features/gamestudio/overview.webp" title="The GameStudio Editor" class="feature-image-container image-popup">

@@ -1,0 +1,34 @@
+{%- comment -%}
+The Stride CLI card of the download page: Stride from a terminal, without the launcher. Folded until opened.
+The commands follow the getting-started sequence of the Stride CLI page of the docs.
+{%- endcomment -%}
+<details id="install-cli" class="install-launcher install-cli card mt-3">
+    <summary class="card-header bg-transparent">
+        <span class="h5 mb-0">Prefer a terminal? Use the Stride CLI</span>
+        <span class="text-secondary small d-block">Install Stride, create projects and upgrade them, on Windows, macOS and Linux.</span>
+        <i class="fa-solid fa-chevron-down install-cli-chevron"></i>
+    </summary>
+    <div class="card-body p-4">
+        <p class="mb-3">It needs the <a href="https://dotnet.microsoft.com/download/dotnet/10.0" target="_blank" rel="noopener">{{ site.dotnet-version }} SDK</a> or a newer one.</p>
+        <ol class="install-steps mb-0">
+            <li>
+                <p class="mb-2">Install the CLI:</p>
+                {% include install-command.html command:"dotnet tool install -g stride.cli" %}
+            </li>
+            <li>
+                <p class="mb-2">Install the latest Stride:</p>
+                {% include install-command.html command:"stride sdk install" %}
+            </li>
+            <li>
+                <p class="mb-2">Create a game from the top-down RPG template (<code>stride new list</code> shows the others, and <code>stride new game</code> starts an empty one):</p>
+                {% include install-command.html command:"stride new topdownrpg -n MyRPG" %}
+            </li>
+            <li>
+                <p class="mb-2">Go into its folder and open it in Game Studio:</p>
+                {% include install-command.html command:"cd MyRPG; stride studio" %}
+                <p class="small text-secondary mt-1 mb-0">Game Studio 4.4 runs on Windows only. On macOS and Linux, the new Game Studio of Stride 4.5 is an early preview in the nightly builds: add <code>--nightly</code> to the commands of steps 2 and 3.</p>
+            </li>
+        </ol>
+        <p class="text-secondary small mt-4 mb-0"><code>stride</code> alone lists every command. See the <a href="https://doc.stride3d.net/latest/en/manual/get-started/stride-cli.html" target="_blank" rel="noopener">Stride CLI guide</a> to update Stride, try nightly builds, upgrade a project, and more.</p>
+    </div>
+</details>

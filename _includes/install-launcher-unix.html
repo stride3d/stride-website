@@ -1,0 +1,26 @@
+{%- comment -%}
+The macOS or Linux tab of install-launcher.html: id (macos, linux), name (shown), apps (where the launcher adds itself).
+{%- endcomment -%}
+<div class="tab-pane fade" id="install-{{ id }}" role="tabpanel" aria-labelledby="install-tab-{{ id }}" tabindex="0">
+    <ol class="install-steps mb-0">
+        <li>
+            <p class="mb-2">Install the <a href="https://dotnet.microsoft.com/download/dotnet/10.0" target="_blank" rel="noopener">{{ site.dotnet-version }} SDK</a> or a newer one.</p>
+        </li>
+        <li>
+            <p class="mb-2">Install the launcher from a terminal:</p>
+            {% include install-command.html command:"dotnet tool install -g Stride.Launcher" %}
+        </li>
+        <li>
+            <p class="mb-2">Start it:</p>
+            {% include install-command.html command:"stride-launcher" %}
+            <p class="small text-secondary mt-1 mb-0">If the command isn't found, open a new terminal, or add <code>~/.dotnet/tools</code> to your <code>PATH</code>.</p>
+        </li>
+    </ol>
+    <p class="text-secondary small mt-3">The launcher adds itself to {{ apps }}, and updates itself each time it starts.<br>Using the Stride CLI? <code>stride launcher</code> does steps 2 and 3.</p>
+    <div class="alert alert-info small mb-0" role="note">
+        <i class="fa-solid fa-circle-info me-1"></i>
+        Game Studio 4.4, the editor of the current release, runs on Windows only. On {{ name }}, the launcher installs Stride and you can make <a href="{{ site.links.stride-community-toolkit-url }}" target="_blank" rel="noopener">code-only games</a>.
+        {%- if id == "linux" %} Game Studio 4.4 also runs through Proton: see the <a href="https://doc.stride3d.net/latest/en/manual/platforms/linux/install-the-editor-using-wine.html" target="_blank" rel="noopener">setup guide</a>.{% endif %}
+        <br>The new Game Studio of Stride 4.5 runs on {{ name }}. It's an early preview, in the nightly builds: check <strong>Show nightly builds of Stride</strong> in the launcher.
+    </div>
+</div>
