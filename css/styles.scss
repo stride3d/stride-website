@@ -386,4 +386,99 @@ $sponsor-tier-colors: (
     }
 }
 
+// The install card of the download page (_includes/install-launcher.html)
+.install-launcher {
+    box-shadow: var(--main-shadow);
+
+    .nav-link {
+        color: var(--bs-body-color);
+
+        &.active {
+            font-weight: 600;
+        }
+    }
+
+    details > summary {
+        cursor: pointer;
+        color: var(--bs-link-color);
+    }
+
+    .install-steps > li + li {
+        margin-top: 1rem;
+    }
+}
+
+// The Stride CLI card (_includes/install-cli.html), folded into its header until opened
+.install-cli {
+    > summary.card-header {
+        position: relative;
+        padding-right: 2.5rem;
+        cursor: pointer;
+        list-style: none;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        .install-cli-chevron {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: transform 0.2s;
+        }
+    }
+
+    &:not([open]) > summary.card-header {
+        border-bottom: 0;
+    }
+
+    &[open] > summary.card-header .install-cli-chevron {
+        transform: translateY(-50%) rotate(180deg);
+    }
+}
+
+// Holds the line of the latest version before scripts/latest-release.js fills it, so the page doesn't move
+#stride-version {
+    min-height: 1.5em;
+}
+
+.install-command {
+    display: flex;
+    align-items: center;
+    max-width: 34rem;
+    padding: 0.4rem 0.4rem 0.4rem 0.9rem;
+    border: 1px solid #3a3a3a;
+    border-radius: var(--bs-border-radius);
+    background-color: #1e1e1e;
+
+    .install-command-lines {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    code {
+        color: #f0f0f0;
+        font-size: 0.95rem;
+        white-space: nowrap;
+        overflow-x: auto;
+
+        &::before {
+            content: "> ";
+            color: #8a8a8a;
+            user-select: none;
+        }
+    }
+
+    .install-command-copy {
+        color: #c8c8c8;
+
+        &:hover, &:focus-visible {
+            color: #fff;
+        }
+    }
+}
+
 @import "syntax-highlighting";

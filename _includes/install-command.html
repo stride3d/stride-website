@@ -1,0 +1,12 @@
+{%- comment -%}
+A terminal command with a copy button. Several commands separated by "; " show one per line, and the button copies them all.
+{%- endcomment -%}
+{%- assign lines = command | split: "; " -%}
+<div class="install-command">
+    <div class="install-command-lines">
+        {%- for line in lines %}
+        <code>{{ line }}</code>
+        {%- endfor %}
+    </div>
+    <button type="button" class="btn btn-sm install-command-copy" data-copy="{{ lines | join: '&#10;' }}" title="Copy" aria-label="Copy the command"><i class="fa-regular fa-copy"></i></button>
+</div>
