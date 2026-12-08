@@ -24,7 +24,6 @@
     "stride-community-toolkit-url": "https://stride3d.github.io/stride-community-toolkit/index.html",
     "stride-download-url": "https://github.com/stride3d/stride/releases/download/launcher-setup/7.0.2/StrideSetup-win-x64.msi",
     "stride-download-url-arm64": "https://github.com/stride3d/stride/releases/download/launcher-setup/7.0.2/StrideSetup-win-arm64.msi",
-    "stride-download-url-local": "/files/StrideSetup.exe",
     "docs-url": "https://doc.stride3d.net/latest/en/",
     "docs-api-url": "https://doc.stride3d.net/latest/en/api/",
     "docs-manual-url": "https://doc.stride3d.net/latest/en/manual/",
