@@ -1,0 +1,77 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.1.json",
+  "version": "v1.1.1",
+  "entity": {
+    "type": "group",
+    "role": "maintainer",
+    "name": "Stride core team",
+    "email": "lead@stride3d.net",
+    "description": "The core maintainers of the Stride game engine, a .NET Foundation project. Funds are held and paid out transparently through Open Collective, with Open Source Collective as fiscal host. Every income and expense is public.",
+    "webpageUrl": {
+      "url": "https://www.stride3d.net/"
+    }
+  },
+  "projects": [
+    {
+      "guid": "stride",
+      "name": "Stride",
+      "description": "Stride is an open-source C# game engine for realistic rendering and VR, with a full visual editor (Game Studio). It runs on Windows, Linux, macOS, Android and iOS, with Direct3D 11/12 and Vulkan back ends. Formerly Xenko, it has been MIT-licensed and community-maintained since 2018, and is a member project of the .NET Foundation.",
+      "webpageUrl": {
+        "url": "https://www.stride3d.net/"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/stride3d/stride"
+      },
+      "licenses": ["spdx:MIT"],
+      "tags": ["game-engine", "gamedev", "graphics", "3d", "csharp", "dotnet"]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "opencollective",
+        "type": "payment-provider",
+        "address": "https://opencollective.com/stride3d",
+        "description": "Open Collective, fiscally hosted by Open Source Collective. Accepts card, PayPal and bank transfer."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "annual-maintenance",
+        "status": "active",
+        "name": "Annual maintenance grant",
+        "description": "Funds a full-time lead developer and part-time core contributors for one year: releases, reviews, CI and build infrastructure, platform support and bug fixes. Today this work is paid from donations and a shrinking reserve.",
+        "amount": 50000,
+        "currency": "USD",
+        "frequency": "yearly",
+        "channels": ["opencollective"]
+      },
+      {
+        "guid": "monthly-goal",
+        "status": "active",
+        "name": "Monthly maintenance goal",
+        "description": "Our public goal: sustainable rates for maintainers, more contributor time, bounties on wanted features and bugs, and infrastructure and test hardware (CI, devices, GPUs).",
+        "amount": 8000,
+        "currency": "USD",
+        "frequency": "monthly",
+        "channels": ["opencollective"]
+      },
+      {
+        "guid": "any-amount",
+        "status": "active",
+        "name": "Support Stride",
+        "description": "One-time or recurring donation of any amount.",
+        "amount": 0,
+        "currency": "USD",
+        "frequency": "one-time",
+        "channels": ["opencollective"]
+      }
+    ],
+    "history": [
+      { "year": 2023, "currency": "USD", "income": 4971, "expenses": 60, "description": "Donations after fees; almost no spending." },
+      { "year": 2024, "currency": "USD", "income": 6968, "expenses": 4010, "description": "Donations after fees; bounties and contributor payments." },
+      { "year": 2025, "currency": "USD", "income": 7495, "expenses": 7530, "description": "Donations after fees; bounties and contributor payments." },
+      { "year": 2026, "currency": "USD", "income": 12387, "expenses": 4370, "description": "Up to December 18. New corporate sponsors from July; paid maintenance starts in December." }
+    ]
+  }
+}

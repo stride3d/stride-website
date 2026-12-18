@@ -24,6 +24,7 @@ export default function (eleventyConfig) {
     eleventyConfig.addPassthroughCopy("scripts");
     eleventyConfig.addPassthroughCopy("favicon.ico");
     eleventyConfig.addPassthroughCopy("favicon.png");
+    eleventyConfig.addPassthroughCopy("funding.json"); // Funding manifest (fundingjson.org), read by FLOSS/fund
     eleventyConfig.addPassthroughCopy("CNAME"); // For GitHub Pages
     eleventyConfig.addPassthroughCopy("blog/web.config");
     eleventyConfig.addPassthroughCopy("web.config");
