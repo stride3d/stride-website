@@ -72,7 +72,7 @@
       { "year": 2023, "currency": "USD", "income": 4971, "expenses": 60, "description": "Donations after fees; almost no spending." },
       { "year": 2024, "currency": "USD", "income": 6968, "expenses": 4010, "description": "Donations after fees; bounties and contributor payments." },
       { "year": 2025, "currency": "USD", "income": 7495, "expenses": 7530, "description": "Donations after fees; bounties and contributor payments." },
-      { "year": 2026, "currency": "USD", "income": 12387, "expenses": 4370, "description": "Up to December 18. New corporate sponsors from July; paid maintenance starts in December." }
+      { "year": 2026, "currency": "USD", "income": 12387, "expenses": 4370, "description": "Up to December 18. New corporate sponsors from July; paid maintenance starts in December ($2,400/month)." }
     ]
   }
 }
