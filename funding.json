@@ -41,8 +41,8 @@
         "guid": "annual-maintenance",
         "status": "active",
         "name": "Annual maintenance grant",
-        "description": "Funds a full-time lead developer and part-time core contributors for one year: releases, reviews, CI and build infrastructure, platform support and bug fixes. Today this work is paid from donations and a shrinking reserve.",
-        "amount": 50000,
+        "description": "Together with current donations (about $20,000/year), this grant reaches our published goal of $8,000/month: full-time lead development and part-time core contributors at sustainable rates, more contributor time, bounties, and CI and test hardware. Today this work is paid from donations and a shrinking reserve.",
+        "amount": 75000,
         "currency": "USD",
         "frequency": "yearly",
         "channels": ["opencollective"]
