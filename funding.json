@@ -20,7 +20,8 @@
         "url": "https://www.stride3d.net/"
       },
       "repositoryUrl": {
-        "url": "https://github.com/stride3d/stride"
+        "url": "https://github.com/stride3d/stride",
+        "wellKnown": "https://github.com/stride3d/stride/blob/master/.github/.well-known/funding-manifest-urls"
       },
       "licenses": ["spdx:MIT"],
       "tags": ["game-engine", "gamedev", "graphics", "3d", "csharp", "dotnet"]
