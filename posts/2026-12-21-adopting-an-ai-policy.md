@@ -3,7 +3,7 @@ title: 'Adopting an AI policy'
 author: ferafiks
 popular: false
 tags: ['Announcement', 'Contributing']
-image: /images/blog/2026-12-07-adopting-an-ai-policy/post-cover.webp
+image: /images/blog/2026-12-21-adopting-an-ai-policy/post-cover.webp
 ---
 
 With the rise of generative AI, many open source projects had to adapt their policies to combat the suddent influx of contributions. Now the time has come for us to do it.
@@ -52,7 +52,7 @@ However, **the real danger lies in those errors that sound correct.** If we want
 
 As a game engine, Stride requires the use of art assets for things like samples, tests, as well as documentation. **Generative AI is a solution to a problem that doesn't exist here.** If you need a generic asset, you can find one using the free resources available online. If you need something specific, you can easily make a bare-bones version of it using any free application.
 
-{% img-click 'Screenshot from paint.js.org containing a crappy drawing of a stickman giving a large thumbs up.' '/images/blog/2026-12-07-adopting-an-ai-policy/how-to-draw.webp' %}
+{% img-click 'Screenshot from paint.js.org containing a crappy drawing of a stickman giving a large thumbs up.' '/images/blog/2026-12-21-adopting-an-ai-policy/how-to-draw.webp' %}
 
 **Stride is made for game developers and artists.** We want to welcome creative people to make great things with it and AI art inherently works against that.
 
