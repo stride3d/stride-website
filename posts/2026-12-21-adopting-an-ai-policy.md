@@ -20,9 +20,9 @@ However, AI makes it really easy to create low-quality "slop", which risks code 
 
 After many long discussions with the core maintainers and other contributors, we decided to **allow AI-usage in code writing and maintenance work,** as long as the person using it can **understand its output** and **take full responsibility for it.** AI contributions will be held to the same standards as any other contribution, so low-quality slop will not be merged.
 
-In order to not strain other maintainers and reviewers, we are also introducing **limits to contribution sizes for both AI-assisted and AI-free pull requests.** If you want to introduce large changes to the project, please first discuss them with other maintainers.
+In order not to strain other maintainers and reviewers, we are also introducing **limits to contribution sizes for both AI-assisted and AI-free pull requests.** If you want to introduce large changes to the project, please first discuss them with other maintainers.
 
-**Other areas such as documentation or art do not allow AI usage with exceptions.** We don't want to ban minor AI-tools (e.g. AI denoising) and we think AI can be great for doing research on complex topics.
+**Other areas such as documentation or art do not allow AI usage with exceptions.** We don't want to ban minor AI tools (e.g. AI denoising) and we think AI can be quite helpful when doing research on complex topics.
 
 **Samples and demos also have a no-AI rule,** which includes AI usage in code writing. Samples are meant to teach users how to work with Stride, so we want to see human thought behind every decision made in their code.
 
@@ -34,9 +34,9 @@ At the end of the day, AI is a tool, just like a hammer. It can be used to destr
 
 This tool was one of the reasons behind why version 4.4 came out when it did with the features that it had. AI allowed us to quickly finish chore-tasks that nobody wanted to do and dedicate more time to new features and improvements.
 
-**Does this mean we want to turn the engine into slop? Absolutely not!** Any code created with AI-assistance undergoes the same scrutiny as hand-written scripts. [Programming may be hard](https://arstechnica.com/gaming/2026/10/programming-is-hard-epic-games-leans-on-vibe-coding-for-its-new-launcher-app/), but that doesn't give us an excuse to ship bad products. Stride is commonly praised for its well-designed architecture and we want to keep it that way!
+**Does this mean we want to turn the engine into slop? Absolutely not!** Any code created with AI-assistance undergoes the same scrutiny as hand-written scripts. [Programming may be hard](https://arstechnica.com/gaming/2026/10/programming-is-hard-epic-games-leans-on-vibe-coding-for-its-new-launcher-app/), but that doesn't give us an excuse to [ship bad products](https://windowsreport.com/epic-games-new-ai-coded-launcher-is-reportedly-full-of-bugs-issues/). Stride is commonly praised for its well-designed architecture and we want to keep it that way!
 
-However, you might have noticed that **we don't allow AI usage in samples and demos.** The reason for this is to simply **ensure quality** for something, that tends to not be as big of a burden to manage as the rest of the engine. Samples and demos are made to be analysed by other people in order to learn how to use Stride. This is why we want to ensure special care is put into them and that they are written just like they would be by someone who doesn't use AI.
+However, you might have noticed that **we don't allow AI usage in samples and demos.** The reason for this is to simply **ensure quality** for something, that tends not to be as big of a burden to manage as the rest of the engine. Samples and demos are made to be analysed by other people in order to learn how to use Stride. This is why we want to ensure special care is put into them and that they are written just like they would be by someone who doesn't use AI.
 
 ### Why can't I use AI to write documentation?
 
