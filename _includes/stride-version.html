@@ -1,0 +1,12 @@
+{%- comment -%}
+The line of the latest Stride versions (_data/stride_releases.js), as scripts/latest-release.js writes it.
+{%- endcomment -%}
+{%- assign stable = stride_releases.stable -%}
+{%- assign beta = stride_releases.beta -%}
+{%- if stable -%}
+Latest: <a href="{{ stable.htmlUrl }}" target="_blank" rel="noopener noreferrer">{{ stable.version }}</a> · {{ stable.date }}
+{%- endif -%}
+{%- if beta -%}
+{%- if stable %}<br>{% endif -%}
+Beta: <a href="{{ beta.htmlUrl }}" target="_blank" rel="noopener noreferrer">{{ beta.version }}</a> · {{ beta.date }}
+{%- endif -%}

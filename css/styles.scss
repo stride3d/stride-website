@@ -438,7 +438,7 @@ $sponsor-tier-colors: (
     }
 }
 
-// Holds the line of the latest version before scripts/latest-release.js fills it, so the page doesn't move
+// Holds the line of the latest version when the build couldn't write it, until scripts/latest-release.js does, so the page doesn't move
 #stride-version {
     min-height: 1.5em;
 }
