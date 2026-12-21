@@ -5,6 +5,9 @@ name: Build Stride Web for GitHub Staging
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write  # required to push the site to the gh-pages branch
+
 jobs:
   build:
     runs-on: ubuntu-latest

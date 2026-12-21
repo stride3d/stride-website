@@ -6,6 +6,9 @@ name: Build Stride Web for Azure Web App Release 🚀
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
