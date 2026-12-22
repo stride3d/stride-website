@@ -32,7 +32,7 @@ Stride Website is _not_ released under a regular cadence; new updates arrive whe
 
 The staging website allows us to test new features and significant changes before their official release.
 
-The staging website is available at [Stride Website Staging](https://stride-website-staging.azurewebsites.net/).
+The staging website is available at [Stride Website Staging](https://staging.stride3d.net/).
 
 ## 🗺️ Roadmap
 

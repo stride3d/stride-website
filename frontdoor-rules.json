@@ -1,0 +1,272 @@
+[
+  {
+    "name": "DocXenkoCom",
+    "order": 1,
+    "conditions": [
+      {
+        "name": "HostName",
+        "parameters": {
+          "typeName": "DeliveryRuleHostNameConditionParameters",
+          "operator": "Equal",
+          "negateCondition": false,
+          "matchValues": [
+            "doc.xenko.com"
+          ],
+          "transforms": [
+            "Lowercase"
+          ]
+        }
+      }
+    ],
+    "actions": [
+      {
+        "name": "UrlRedirect",
+        "parameters": {
+          "typeName": "DeliveryRuleUrlRedirectActionParameters",
+          "redirectType": "Moved",
+          "destinationProtocol": "Https",
+          "customHostname": "www.stride3d.net",
+          "customPath": "/"
+        }
+      }
+    ],
+    "matchProcessingBehavior": "Stop"
+  },
+  {
+    "name": "OldDomains",
+    "order": 2,
+    "conditions": [
+      {
+        "name": "HostName",
+        "parameters": {
+          "typeName": "DeliveryRuleHostNameConditionParameters",
+          "operator": "Equal",
+          "negateCondition": false,
+          "matchValues": [
+            "stride3d.net",
+            "xenko.com",
+            "www.xenko.com"
+          ],
+          "transforms": [
+            "Lowercase"
+          ]
+        }
+      }
+    ],
+    "actions": [
+      {
+        "name": "UrlRedirect",
+        "parameters": {
+          "typeName": "DeliveryRuleUrlRedirectActionParameters",
+          "redirectType": "Moved",
+          "destinationProtocol": "Https",
+          "customHostname": "www.stride3d.net"
+        }
+      }
+    ],
+    "matchProcessingBehavior": "Stop"
+  },
+  {
+    "name": "SecurityHeaders",
+    "order": 3,
+    "conditions": [
+      {
+        "name": "UrlPath",
+        "parameters": {
+          "typeName": "DeliveryRuleUrlPathMatchConditionParameters",
+          "operator": "Any"
+        }
+      }
+    ],
+    "actions": [
+      {
+        "name": "ModifyResponseHeader",
+        "parameters": {
+          "typeName": "DeliveryRuleHeaderActionParameters",
+          "headerAction": "Overwrite",
+          "headerName": "X-Frame-Options",
+          "value": "DENY"
+        }
+      },
+      {
+        "name": "ModifyResponseHeader",
+        "parameters": {
+          "typeName": "DeliveryRuleHeaderActionParameters",
+          "headerAction": "Overwrite",
+          "headerName": "X-XSS-Protection",
+          "value": "1; mode=block"
+        }
+      },
+      {
+        "name": "ModifyResponseHeader",
+        "parameters": {
+          "typeName": "DeliveryRuleHeaderActionParameters",
+          "headerAction": "Overwrite",
+          "headerName": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      },
+      {
+        "name": "ModifyResponseHeader",
+        "parameters": {
+          "typeName": "DeliveryRuleHeaderActionParameters",
+          "headerAction": "Overwrite",
+          "headerName": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      },
+      {
+        "name": "ModifyResponseHeader",
+        "parameters": {
+          "typeName": "DeliveryRuleHeaderActionParameters",
+          "headerAction": "Overwrite",
+          "headerName": "Permissions-Policy",
+          "value": "accelerometer=(self), camera=(self), geolocation=(self), gyroscope=(self), magnetometer=(self), microphone=(self), payment=(self), usb=(self)"
+        }
+      }
+    ],
+    "matchProcessingBehavior": "Continue"
+  },
+  {
+    "name": "PolicyAndCacheHeaders",
+    "order": 4,
+    "conditions": [
+      {
+        "name": "UrlPath",
+        "parameters": {
+          "typeName": "DeliveryRuleUrlPathMatchConditionParameters",
+          "operator": "Any"
+        }
+      }
+    ],
+    "actions": [
+      {
+        "name": "ModifyResponseHeader",
+        "parameters": {
+          "typeName": "DeliveryRuleHeaderActionParameters",
+          "headerAction": "Overwrite",
+          "headerName": "Content-Security-Policy",
+          "value": "upgrade-insecure-requests; base-uri 'self'; frame-ancestors 'self'; form-action 'self'; object-src 'self' https://opencollective.com;"
+        }
+      },
+      {
+        "name": "ModifyResponseHeader",
+        "parameters": {
+          "typeName": "DeliveryRuleHeaderActionParameters",
+          "headerAction": "Overwrite",
+          "headerName": "Strict-Transport-Security",
+          "value": "max-age=31536000"
+        }
+      },
+      {
+        "name": "ModifyResponseHeader",
+        "parameters": {
+          "typeName": "DeliveryRuleHeaderActionParameters",
+          "headerAction": "Overwrite",
+          "headerName": "Cache-Control",
+          "value": "no-cache"
+        }
+      }
+    ],
+    "matchProcessingBehavior": "Continue"
+  },
+  {
+    "name": "AssetsCache",
+    "order": 5,
+    "conditions": [
+      {
+        "name": "UrlPath",
+        "parameters": {
+          "typeName": "DeliveryRuleUrlPathMatchConditionParameters",
+          "operator": "BeginsWith",
+          "negateCondition": false,
+          "matchValues": [
+            "css/",
+            "images/",
+            "scripts/",
+            "webfonts/"
+          ],
+          "transforms": [
+            "Lowercase"
+          ]
+        }
+      }
+    ],
+    "actions": [
+      {
+        "name": "ModifyResponseHeader",
+        "parameters": {
+          "typeName": "DeliveryRuleHeaderActionParameters",
+          "headerAction": "Overwrite",
+          "headerName": "Cache-Control",
+          "value": "max-age=604800"
+        }
+      }
+    ],
+    "matchProcessingBehavior": "Continue"
+  },
+  {
+    "name": "NoIndexOutsideProduction",
+    "order": 6,
+    "conditions": [
+      {
+        "name": "HostName",
+        "parameters": {
+          "typeName": "DeliveryRuleHostNameConditionParameters",
+          "operator": "Equal",
+          "negateCondition": true,
+          "matchValues": [
+            "www.stride3d.net"
+          ],
+          "transforms": [
+            "Lowercase"
+          ]
+        }
+      }
+    ],
+    "actions": [
+      {
+        "name": "ModifyResponseHeader",
+        "parameters": {
+          "typeName": "DeliveryRuleHeaderActionParameters",
+          "headerAction": "Overwrite",
+          "headerName": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      }
+    ],
+    "matchProcessingBehavior": "Continue"
+  },
+  {
+    "name": "FolderSlash",
+    "order": 7,
+    "conditions": [
+      {
+        "name": "UrlPath",
+        "parameters": {
+          "typeName": "DeliveryRuleUrlPathMatchConditionParameters",
+          "operator": "RegEx",
+          "negateCondition": false,
+          "matchValues": [
+            "(^|/)[^/.]+$"
+          ],
+          "transforms": [
+            "Lowercase"
+          ]
+        }
+      }
+    ],
+    "actions": [
+      {
+        "name": "UrlRedirect",
+        "parameters": {
+          "typeName": "DeliveryRuleUrlRedirectActionParameters",
+          "redirectType": "Moved",
+          "destinationProtocol": "MatchRequest",
+          "customPath": "/{url_path}/"
+        }
+      }
+    ],
+    "matchProcessingBehavior": "Stop"
+  }
+]

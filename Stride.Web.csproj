@@ -8,7 +8,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <Content Include="_site\**\*.*" CopyToPublishDirectory="PreserveNewest" Exclude="_site\web.config" />
+        <Content Include="_site\**\*.*" CopyToPublishDirectory="PreserveNewest" />
     </ItemGroup>
 
     <Target Name="11ty" BeforeTargets="Build">

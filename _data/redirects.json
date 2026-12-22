@@ -1,0 +1,9 @@
+[
+  { "from": "/blog/page2/", "to": "/blog/1/" },
+  { "from": "/blog/page3/", "to": "/blog/2/" },
+  { "from": "/blog/page4/", "to": "/blog/3/" },
+  { "from": "/blog/page5/", "to": "/blog/4/" },
+  { "from": "/blog/page6/", "to": "/blog/5/" },
+  { "from": "/blog/page7/", "to": "/blog/6/" },
+  { "from": "/privacypolicy/", "to": "/legal/privacy-policy/" }
+]

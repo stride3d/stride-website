@@ -1,0 +1,30 @@
+# Requests that Test-Site.ps1 of stride-docs makes on the deployed site, without following redirects.
+# Columns, separated by tabs: path, status, then optionally the end of the Location header (* when it doesn't matter) and the
+# start of response headers, separated by "; ".
+/	200	*	Content-Type: text/html; Cache-Control: no-cache; X-Frame-Options: DENY; X-XSS-Protection: 1; Referrer-Policy: strict-origin-when-cross-origin; X-Content-Type-Options: nosniff
+/download/	200	*	Content-Security-Policy: upgrade-insecure-requests; Strict-Transport-Security: max-age=31536000; Permissions-Policy: accelerometer=(self)
+/download	301	/download/
+/download?a=1	301	/download/?a=1
+/blog/	200
+/blog/1/	200
+/blog/vvvv-releases-VL.Stride/	200
+/legal/privacy-policy/	200
+# Files
+/css/styles.css	200	*	Content-Type: text/css; Cache-Control: max-age=604800
+/scripts/theme-selector.js	200	*	Content-Type: text/javascript; Cache-Control: max-age=604800
+/webfonts/fa-solid-900.woff2	200	*	Content-Type: font/woff2
+/images/blog/2021-10-31-open-collective/tiers.JPG	200	*	Content-Type: image/jpeg
+/images/blog/release-2.0/StarBreach.webp	200	*	Content-Type: image/webp
+/favicon.ico	200
+/favicon.png	200	*	Content-Type: image/png
+/feed.xml	200	*	Content-Type: application/xml
+/sitemap.xml	200	*	Content-Type: application/xml
+/search.json	200	*	Content-Type: application/json; Cache-Control: no-cache
+/funding.json	200	*	Content-Type: application/json
+# Redirect pages (_data/redirects.json)
+/blog/page2/	200	*	Content-Type: text/html
+/privacypolicy	301	/privacypolicy/
+/privacypolicy/	200	*	Content-Type: text/html
+# Missing pages
+/does-not-exist.html	404	*	Content-Type: text/html
+/web.config	404

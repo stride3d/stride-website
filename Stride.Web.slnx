@@ -2,8 +2,6 @@
   <Folder Name="/Solution Items/">
     <File Path=".github/workflows/stride-website-github.yml" />
     <File Path=".github/workflows/stride-website-release-azure.yml" />
-    <File Path=".github/workflows/stride-website-staging-azure.yml" />
-    <File Path=".github/workflows/stride-website-wiki.yml" />
   </Folder>
   <Project Path="Stride.Web.csproj" />
 </Solution>

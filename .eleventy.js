@@ -26,8 +26,6 @@ export default function (eleventyConfig) {
     eleventyConfig.addPassthroughCopy("favicon.png");
     eleventyConfig.addPassthroughCopy("funding.json"); // Funding manifest (fundingjson.org), read by FLOSS/fund
     eleventyConfig.addPassthroughCopy("CNAME"); // For GitHub Pages
-    eleventyConfig.addPassthroughCopy("blog/web.config");
-    eleventyConfig.addPassthroughCopy("web.config");
     // Files copied from node_modules, from their path there to their path in the site
     const nodeModulesFiles = {
         "node_modules/lunr/lunr.min.js": "scripts/lunr.min.js",
@@ -95,7 +93,7 @@ export default function (eleventyConfig) {
         return fs.readFileSync(inputPath);
     };
 
-    // Adds a hash of the file's content to an asset URL: web.config lets browsers keep CSS and JS for a year,
+    // Adds a hash of the file's content to an asset URL: frontdoor-rules.json lets browsers keep CSS and JS for a week,
     // so a changed file needs a new URL
     const hashedUrls = new Map();
     eleventyConfig.addFilter("hashed", function (url) {
