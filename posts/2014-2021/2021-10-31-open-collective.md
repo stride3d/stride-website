@@ -22,7 +22,7 @@ To solve this we have been looking at a different platform that allows us to com
 
 Open collective is similar to other sponsor platforms, but sticks out in the way it openly displays payments and expenses. Everything about it is open for everyone to see. Through various Tiers, people can sponsor the Stride game engine. Each tier will have its own reward(s). Some tiers for instance will have the reward that users are shown on the stride website as a thank you. This is being worked on.
 
-{% img 'Tiers and rewards' '/images/blog/2021-10-31-open-collective/tiers.jpg' %}
+{% img 'Tiers and rewards' '/images/blog/2021-10-31-open-collective/tiers.JPG' %}
 
 We also needed a good way to deal with payments towards contributors and any tax related activities that come with it. Open collective allows the Stride collective to join a so-called 'Fiscal host' which takes care of all of that for us, for a percentage of the money contributed. After some communication and verification on the Stride github repository we are now also officially connected with the [Open Source Collective](https://www.oscollective.org/). The Open Source Collective has various open source projects under its wing: WebPack, VueJs, OBS, Babel, Bootstrap and many more.
 
