@@ -21,11 +21,11 @@ With Xenko, you can currently develop games for the **following platforms** and 
 * iOS/android (via Xamarin): OpenGL ES
 * UWP & XBox One: DirectX
 
-{% img 'Platforms' '/images/blog/2017-02-03-some-basic-xenko-facts/platforms.webp' %}
+{% img 'Platforms' '/images/blog/2017-02-03-some-basic-xenko-facts/platforms.png' %}
 
 You can learn more about [supported platforms](http://doc.stride3d.net/latest/manual/platforms/index.html)  in our documentation.
 
-**Note:** since the release of Xenko 1.9β, shared game assemblies are created using .NET Standard rather than PCL (Portable Class Library). You can learn more about why we made that decision in our earlier blog post, [Toward a Better .NET!](/toward-a-better-dotnet/)
+**Note:** since the release of Xenko 1.9β, shared game assemblies are created using .NET Standard rather than PCL (Portable Class Library). You can learn more about why we made that decision in our earlier blog post, [Toward a Better .NET!](/blog/toward-a-better-dotnet/)
 
 You can currently develop games with Xenko only on Windows. We do not support Xenko game development on Mac yet. 
 

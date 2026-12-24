@@ -21,7 +21,7 @@ We are thrilled to announce that Xenko is going <a href="https://github.com/Sili
 
 ### Binary Release version
 
-<p>Xenko binary release (as distributed on <a href="/download">our website</a>, with unmodified signed assemblies) is under the <a href="http://stride3d.net/features/licensing">&quot;Xenko 1.x version&quot; License Agreement</a>.</p>
+<p>Xenko binary release (as distributed on <a href="/download">our website</a>, with unmodified signed assemblies) is under the &quot;Xenko 1.x version&quot; License Agreement.</p>
 <p>It allows you to create games and distribute them freely and royalty-free, as long as you use the signed binary runtime.</p>
 
 ### Source version
